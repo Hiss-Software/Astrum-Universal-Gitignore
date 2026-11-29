@@ -1,0 +1,453 @@
+# ============================================================
+#  Astrum Universal Gitignore v1.0
+#  One file. Any project. Everything unwanted stays out.
+#  Copyright (c) 2026 Hiss-Software
+#  License: Astrum General License v1.1 (AGL-1.1)
+#  https://github.com/Hiss-Software/Astrum-General-License
+#
+#  HOW TO USE
+#  Drop this file into the root of your repository as
+#  ".gitignore". Sections are independent: rules for languages
+#  you don't use are harmless. Two things to know:
+#  1) If your project intentionally keeps a file this template
+#     ignores (e.g. a Makefile, a local .vscode config, a "core/"
+#     module), just comment out that specific line or negation
+#     with "!" -- git applies the LAST matching rule.
+#  2) Never rely on .gitignore for secrets. Files already
+#     committed stay tracked even after being ignored
+#     (run: git rm --cached <file> to untrack them).
+# ============================================================
+
+
+# ============================================================
+#  1. OPERATING SYSTEMS
+# ============================================================
+
+# --- Windows ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# --- Linux ---
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# --- Cross-platform junk ---
+.crash
+core
+# NOTE: "core" also matches a source directory named "core"
+# (common in Django apps). If you have one, add "!core/" below.
+vmware.log
+*.vmdk
+
+
+# ============================================================
+#  2. EDITORS AND IDES
+# ============================================================
+
+# --- Visual Studio Code ---
+# Comment out if your team shares editor settings on purpose.
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# --- JetBrains (IntelliJ, PyCharm, CLion, Rider...) ---
+.idea/
+*.iml
+*.ipr
+*.iws
+cmake-build-*/
+out/
+
+# --- Vim / Neovim ---
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+.netrwhist
+Session.vim
+Sessionx.vim
+
+# --- Sublime Text ---
+*.sublime-workspace
+*.sublime-project
+sftp-config.json
+
+# --- Xcode ---
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+
+# --- Android Studio ---
+local.properties
+captures/
+.cxx/
+
+# --- Emacs ---
+\#*\#
+/.emacs.desktop
+.auto-save
+tramp
+# NOTE: "*~" is already handled in the Linux OS section.
+
+# --- Other editors / misc ---
+*.swp
+*.swo
+*.swn
+*.bak
+nbproject/
+.metadata/
+.recommenders/
+
+
+# ============================================================
+#  3. SECRETS AND ENVIRONMENT  (NEVER COMMIT THESE)
+# ============================================================
+
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets.json
+credentials.json
+appsettings.*.json
+id_rsa*
+id_ed25519*
+*.gpg
+.ftpconfig
+.aws/
+.gcloud/
+.azure/
+
+
+# ============================================================
+#  4. LOGS, TEMP, LOCAL STATE
+# ============================================================
+
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+.yarn/
+pip-log.txt
+logs/
+*.pid
+*.seed
+*.out
+*.tmp
+tmp/
+temp/
+coverage/
+.nyc_output/
+.tern-port
+.python_history
+
+
+# ============================================================
+#  5. ARCHIVES AND COMPILED BINARIES
+# ============================================================
+
+# Archives
+*.7z
+*.jar
+*.rar
+*.zip
+*.iso
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.lzma
+*.cab
+*.msi
+*.msix
+*.deb
+*.rpm
+*.dmg
+*.pkg
+*.appx
+
+# Binaries and object files
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+*.bin
+*.com
+*.dSYM
+*.ipa
+*.apk
+
+
+# ============================================================
+#  6. LANGUAGES AND ECOSYSTEMS
+# ============================================================
+
+# --- Node.js / JavaScript / TypeScript ---
+node_modules/
+dist/
+build/
+.nuxt/
+.next/
+.output/
+.svelte-kit/
+.turbo/
+.vercel/
+.netlify/
+parcel-cache/
+.vite/
+webpack/stats.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+eggs/
+wheels/
+*.egg
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+profile_default/
+
+# --- Java / Kotlin / JVM ---
+.classpath
+.project
+.settings/
+target/
+bin/
+!**/src/**/bin/
+build/
+!**/src/**/build/
+gradle-app.setting
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.war
+*.ear
+*.nar
+.mvn/timing.properties
+hs_err_pid*
+replay_pid*
+
+# --- C / C++ ---
+*.gch
+*.pch
+*.gcda
+*.gcno
+*.gcov
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+*.d
+# Visual C++ build junk (keep .sln and .vcxproj tracked!)
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+*.suo
+*.ilk
+*.idb
+*.VC.db
+
+# --- Rust ---
+target/
+**/*.rs.bk
+
+# --- Go ---
+vendor/
+.glide/
+Godeps/
+*.test
+*.prof
+coverage.txt
+
+# --- C# / .NET ---
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vsix
+artifacts/
+TestResults/
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# --- PHP ---
+/vendor/
+.phpunit.result.cache
+.php_cs.cache
+.php-cs-fixer.cache
+var/cache/
+var/log/
+
+# --- Ruby ---
+.bundle/
+coverage/
+vendor/bundle/
+*.gem
+
+# --- Swift / iOS ---
+*.hmap
+Playground.build/
+# (xcuserdata/ and DerivedData/ are handled in the Xcode block)
+
+# --- Dart / Flutter ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# --- Haskell ---
+dist-newstyle/
+.stack-work/
+cabal.project.local
+
+# --- Elixir ---
+/_build/
+/cover/
+/deps/
+erl_crash.dump
+*.ez
+
+# --- Unity ---
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.unityproj
+*.booproj
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+*.unitypackage
+crashlytics-build.properties
+
+# --- Unreal Engine ---
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.uproject.user
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+
+# --- Godot ---
+.godot/
+
+# --- Data science / ML ---
+.ipynb_checkpoints/
+checkpoints/
+wandb/
+mlruns/
+lightning_logs/
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+.terraformrc
+terraform.tfplan
+
+# --- Docker / local overrides ---
+docker-compose.override.yml
+
+# --- Databases ---
+*.sqlite
+*.sqlite3
+*.db
+
+
+# ============================================================
+#  7. FINAL NOTES
+# ============================================================
+#
+#  * Files already committed stay tracked even after being
+#    ignored: git only ignores UNTRACKED files.
+#    Untrack one:   git rm --cached <file>
+#    Untrack many:  git rm -r --cached . && git add .
+#  * If a rule here fights your project (e.g. you keep a
+#    Makefile, a "core/" module or test fixtures in git),
+#    comment the line out -- this template is a starting
+#    point, not a straitjacket.
